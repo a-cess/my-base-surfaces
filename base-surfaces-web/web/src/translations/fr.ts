@@ -14,9 +14,11 @@ const fr: Translations = {
   'nav.recurringCardPayments': 'Paiements par carte récurrents',
   'nav.paymentRequests': 'Demandes de paiement',
   'nav.billSplits': 'Partage de factures',
+  'nav.payInvoices': 'Payer des factures',
+  'nav.expenses': 'Dépenses',
   'nav.bills': 'Factures à payer',
   'nav.batch': 'Lot',
-  'nav.invoices': 'Factures',
+  'nav.invoices': 'Créer des factures',
   'nav.paymentLinks': 'Liens de paiement',
   'nav.quickPay': 'Codes QR',
 
@@ -243,7 +245,7 @@ const fr: Translations = {
   'payments.billsSub': 'Consultez vos factures impayées en temps réel et payez-les facilement.',
   'payments.batchPayments': 'Paiements par lot',
   'payments.batchPaymentsSub': 'Envoyez plusieurs transferts avec un seul fichier de paiement.',
-  'payments.invoices': 'Factures',
+  'payments.invoices': 'Créer des factures',
   'payments.invoicesSub': 'Envoyez des factures pour demander des paiements.',
   'payments.paymentLinks': 'Liens de paiement',
   'payments.paymentLinksSub': 'Demandez des paiements à n\'importe qui, n\'importe où.',
@@ -281,6 +283,9 @@ const fr: Translations = {
   'payments.wisetagSubPersonal': '@connorberry',
   'payments.forwardInvoices': 'Transférer les factures par email',
   'payments.forwardInvoicesSub': 'Gagnez du temps en envoyant vos factures par email pour créer des brouillons de paiement.',
+  'payments.payInvoices': 'Payer des factures',
+  'payments.payInvoicesSub': 'Téléchargez ou envoyez des factures par email pour les vérifier avant l\'envoi.',
+  'payments.payInvoicesSubBusiness': 'Téléchargez ou envoyez des factures par email, ou synchronisez avec un logiciel de comptabilité.',
 
   // Travel Hub
   'travelHub.title': 'Hub voyage',

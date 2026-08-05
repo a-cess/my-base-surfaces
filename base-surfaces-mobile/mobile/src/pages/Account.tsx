@@ -6,7 +6,7 @@ import {
   LogOut, Notification, QuestionMark, Documents,
   Shield, Link, Bank, Theme, People, Profile,
   InfoCircle, CrossCircle, Building, Briefcase, Limit,
-  Tags, Camera, Plus, Star, SpeechBubble,
+  Camera, Plus, Star, SpeechBubble,
 } from '@transferwise/icons';
 import type { ComponentType } from 'react';
 import type { AccountType } from '@shared/data/account-registry';
@@ -20,7 +20,6 @@ interface MenuItem {
 
 const YOUR_ACCOUNT_ITEMS: MenuItem[] = [
   { titleKey: 'account.inbox', icon: Notification },
-  { titleKey: 'account.pricingAndDiscounts', icon: Tags },
   { titleKey: 'account.help', icon: QuestionMark },
   { titleKey: 'common.statementsAndReports', icon: Documents },
 ];
@@ -28,7 +27,6 @@ const YOUR_ACCOUNT_ITEMS: MenuItem[] = [
 const SETTINGS_ITEMS: MenuItem[] = [
   { titleKey: 'account.securityAndPrivacy', icon: Shield, subtitleKey: 'account.securitySub' },
   { titleKey: 'account.notifications', icon: Notification, subtitleKey: 'account.notificationsSub' },
-  { titleKey: 'account.integrationsAndTools', icon: Link, subtitleKey: 'account.integrationsSub' },
   { titleKey: 'account.paymentMethods', icon: Bank, subtitleKey: 'account.paymentMethodsSub' },
   { titleKey: 'account.limits', icon: Limit, subtitleKey: 'account.limitsSub' },
   { titleKey: 'account.languageAndAppearance', icon: Theme, subtitleKey: 'account.languageSub' },

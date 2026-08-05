@@ -249,11 +249,6 @@ html.np-theme-dark {
 }
 
 
-/* ===== FastFlag badge — always dark green brand ===== */
-
-.tw-icon-fast-flag {
-  color: var(--color-forest-green, #163300) !important;
-}
 
 /* ===== Shared: Section Card Containers ===== */
 

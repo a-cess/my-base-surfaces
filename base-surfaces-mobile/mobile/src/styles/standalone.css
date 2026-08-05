@@ -105,6 +105,8 @@
   z-index: 50;
   display: flex;
   justify-content: center;
+  transform: translateY(0);
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .mobile-nav {

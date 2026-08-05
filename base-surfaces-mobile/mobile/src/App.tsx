@@ -8,7 +8,7 @@ import { PrototypeNamesProvider, usePrototypeNames } from './context/PrototypeNa
 import { LiveRatesProvider } from './context/LiveRates';
 import { ShimmerProvider } from './context/Shimmer';
 import { IOSTopBar } from './components/IOSTopBar';
-import { MobileNav, type MobileNavHandle } from './components/MobileNav';
+import { MobileNav, type MobileNavHandle, type AccountBarActions } from './components/MobileNav';
 import { PrototypeSettings } from './components/PrototypeSettings';
 import { PageTransition } from './components/PageTransition';
 import { Home } from './pages/Home';
@@ -669,8 +669,8 @@ function AppInner() {
           const defaultCode = acctCurrencies[0]?.code ?? 'GBP';
           const secondCode = acctCurrencies[1]?.code ?? acctCurrencies[0]?.code ?? 'GBP';
           const acctLabel = t(accountDef.nameKey as any);
-          const acctStyle = accountDef.style;
           const isCurrentAccount = accountDef.subPageType === 'account';
+          const acctStyle = isCurrentAccount ? currentAccountStyle : accountDef.style;
           const group = ['group-account', 'shared-spending-account'].includes(accountDef.subPageType) ? accountDef.subPageType.replace('-account', '') : undefined;
           const features = accountDef.features;
           return (
@@ -905,7 +905,65 @@ function AppInner() {
         </div>
       )}
 
-      {activeNavItem !== 'Insights' && activeNavItem !== 'Transactions' && activeNavItem !== 'Account' && !subPage && <MobileNav ref={mobileNavRef} activeItem={activeNavItem} onSelect={handleNavigate} />}
+      {activeNavItem !== 'Insights' && activeNavItem !== 'Transactions' && activeNavItem !== 'Account' && !activeFlow && !(subPage && ['account-details', 'account-details-list', 'travel-hub'].includes(subPage.type)) && (() => {
+        const homeCurrency = accountType === 'business' ? businessHomeCurrency : consumerHomeCurrency;
+        const isAccountPage = subPage && ['account', 'group-account', 'shared-spending-account', 'joint-account', 'young-explorer-account', 'jar-account'].includes(subPage.type);
+        const isCurrencyPage = subPage?.type === 'currency';
+        const showActionBar = !!isAccountPage || isCurrencyPage;
+        let accountActions: AccountBarActions | undefined;
+        if (showActionBar) {
+          if (isCurrencyPage) {
+            const currCode = subPage.code;
+            const currGroup = subPage.group;
+            const currJarId = subPage.jarId;
+            const currSubPageType = currGroup === 'shared-spending' ? 'shared-spending-account' : currGroup ? 'group-account' : subPage.joint ? 'joint-account' : subPage.youngExplorer ? 'young-explorer-account' : 'account';
+            const currAccountDef = getAccountBySubPageType(currSubPageType);
+            const currFeatures = currAccountDef?.features;
+            const isJarCurrency = !!currJarId;
+            const currAcctLabel = currAccountDef ? t(currAccountDef.nameKey as any) : undefined;
+            const currAcctStyle = currAccountDef?.style;
+            const currIsCurrentAccount = currSubPageType === 'account';
+            accountActions = {
+              onAdd: () => handleOpenAddMoney(currCode, currIsCurrentAccount ? undefined : currAcctLabel, currIsCurrentAccount ? undefined : currAcctStyle),
+              onConvert: (isJarCurrency || currFeatures?.hasConvert !== false) ? () => handleOpenConvert(currCode, 'EUR', currIsCurrentAccount ? undefined : currAcctLabel, undefined, undefined, currIsCurrentAccount ? undefined : currAcctStyle) : undefined,
+              onSend: (isJarCurrency || currFeatures?.hasSend) ? () => handleOpenSend(currCode, currIsCurrentAccount ? undefined : currAcctLabel, undefined, undefined, undefined, undefined, currIsCurrentAccount ? undefined : currAcctStyle) : undefined,
+              onRequest: (!isJarCurrency && currFeatures?.hasRequest) ? () => handleOpenRequest(currCode, currIsCurrentAccount ? undefined : currAcctLabel, undefined, currIsCurrentAccount ? undefined : currAcctStyle) : undefined,
+              onPaymentLink: (!isJarCurrency && currFeatures?.hasPaymentLink) ? () => handleOpenPaymentLink(currCode, currIsCurrentAccount ? undefined : currAcctLabel, undefined, currIsCurrentAccount ? undefined : currAcctStyle) : undefined,
+              requestLabel: accountType === 'business' ? 'Get paid' : undefined,
+              accountType,
+            };
+          } else if (subPage.type === 'jar-account') {
+            const jar = getJar(subPage.jarId);
+            const jarName = jar ? t(jar.nameKey as any) : undefined;
+            const jarAcctStyle = jar ? jarStyle(jar) : undefined;
+            const jarDefaultCode = jar?.currencies[0]?.code ?? homeCurrency;
+            accountActions = {
+              onAdd: () => handleOpenAddMoney(jarDefaultCode, jarName, jarAcctStyle),
+              onConvert: () => handleOpenConvert(jarDefaultCode, 'EUR', jarName, undefined, t('home.currentAccount'), jarAcctStyle, currentAccountStyle, jar?.id),
+              onSend: () => handleOpenSend(jarDefaultCode, jarName, undefined, undefined, undefined, undefined, jarAcctStyle),
+              accountType,
+            };
+          } else {
+            const acctDef = getAccountBySubPageType(subPage.type);
+            const features = acctDef?.features;
+            const barIsCurrentAccount = subPage.type === 'account';
+            const barAcctLabel = acctDef ? t(acctDef.nameKey as any) : undefined;
+            const barAcctStyle = barIsCurrentAccount ? currentAccountStyle : acctDef?.style;
+            const barDefaultCode = acctDef ? (acctDef.getCurrencies()[0]?.code ?? homeCurrency) : homeCurrency;
+            const barGroup = ['group-account', 'shared-spending-account'].includes(subPage.type) ? subPage.type.replace('-account', '') : undefined;
+            accountActions = {
+              onAdd: () => handleOpenAddMoney(barDefaultCode, barIsCurrentAccount ? undefined : barAcctLabel, barAcctStyle),
+              onConvert: features?.hasConvert !== false ? () => handleOpenConvert(barDefaultCode, 'EUR', barIsCurrentAccount ? undefined : barAcctLabel, barGroup, barIsCurrentAccount ? undefined : t('home.currentAccount'), barAcctStyle, barIsCurrentAccount ? undefined : currentAccountStyle) : undefined,
+              onSend: features?.hasSend ? () => handleOpenSend(barDefaultCode, barIsCurrentAccount ? undefined : barAcctLabel, barGroup, undefined, undefined, undefined, barAcctStyle) : undefined,
+              onRequest: features?.hasRequest ? () => handleOpenRequest(barDefaultCode, barIsCurrentAccount ? undefined : barAcctLabel, barGroup, barAcctStyle) : undefined,
+              onPaymentLink: features?.hasPaymentLink ? () => handleOpenPaymentLink(barDefaultCode, barIsCurrentAccount ? undefined : barAcctLabel, barGroup, barAcctStyle) : undefined,
+              requestLabel: accountType === 'business' ? 'Get paid' : undefined,
+              accountType,
+            };
+          }
+        }
+        return <MobileNav ref={mobileNavRef} activeItem={activeNavItem} onSelect={handleNavigate} hideBar={showActionBar} accountActions={accountActions} />;
+      })()}
       <PrototypeSettings />
 
       {/* Account switch overlay */}

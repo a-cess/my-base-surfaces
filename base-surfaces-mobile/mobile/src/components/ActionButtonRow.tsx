@@ -38,7 +38,7 @@ export function ActionButtonRow({ accountType = 'personal', onAddMoney, onSend, 
           >
             {isBusiness ? t('common.getPaid') : t('common.request')}
           </Button>
-          <Button v2 size="md" priority="secondary" onClick={onScan} addonStart={{ type: 'icon', value: <ScanSparkle size={16} /> }}>{t('common.scan' as any)}</Button>
+          <Button v2 size="md" priority="secondary" onClick={onScan} addonStart={{ type: 'icon', value: <ScanSparkle size={16} /> }}>{t('common.upload')}</Button>
         </div>
       </div>
       <BottomSheet

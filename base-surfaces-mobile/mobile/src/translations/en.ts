@@ -26,6 +26,7 @@ const en = {
   'common.backToTop': 'Back to top',
   'common.giveFeedback': 'Give us feedback',
   'common.scan': 'Scan',
+  'common.upload': 'Upload',
   'common.more': 'More',
   'common.statementsAndReports': 'Statements and reports',
   'common.accountDetails': 'Account details',

@@ -590,8 +590,8 @@ function AppInner() {
           const defaultCode = acctCurrencies[0]?.code ?? 'GBP';
           const secondCode = acctCurrencies[1]?.code ?? acctCurrencies[0]?.code ?? 'GBP';
           const acctLabel = t(accountDef.nameKey as any);
-          const acctStyle = accountDef.style;
           const isCurrentAccount = accountDef.subPageType === 'account';
+          const acctStyle = isCurrentAccount ? currentAccountStyle : accountDef.style;
           const group = ['group-account', 'shared-spending-account'].includes(accountDef.subPageType) ? accountDef.subPageType.replace('-account', '') : undefined;
           const features = accountDef.features;
           return (

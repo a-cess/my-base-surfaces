@@ -1,7 +1,6 @@
 import { Button, IconButton, AvatarView, AvatarLayout } from '@transferwise/components';
 import { Bank, ChevronRight, Money } from '@transferwise/icons';
 import { Flag } from '@wise/art';
-import { AccountActionButtons } from './AccountActionButtons';
 import { MoreMenu } from './MoreMenu';
 import { WiseLogoIcon } from './WiseLogoIcon';
 import type { AccountType } from '@shared/data/account-registry';
@@ -143,9 +142,6 @@ export function AccountPageHeader({
         </div>
       </div>
 
-      <div className="account-header__actions-mobile">
-        <AccountActionButtons accountType={accountType} hideGetPaid={hideGetPaid} hideSend={!onSend && !sendSecondary} sendSecondary={sendSecondary} moveOnly={moveOnly} onAdd={onAdd} onConvert={onConvert} onSend={onSend} onRequest={onRequest} onPaymentLink={onPaymentLink} />
-      </div>
     </div>
   );
 }

@@ -7,6 +7,14 @@
   align-items: center;
 }
 
+.lg-transform__measurer {
+  position: absolute;
+  visibility: hidden;
+  pointer-events: none;
+  left: -9999px;
+  top: 0;
+}
+
 .lg-transform__body {
   position: relative;
   overflow: hidden;
@@ -22,6 +30,38 @@
   box-shadow: 0 8px 40px rgba(0,0,0,0.15);
 }
 
+.lg-transform__surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255,255,255,0.65);
+  transition: background 0.15s ease-out;
+}
+
+.lg-transform__surface-burn {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(221,221,221,0.15);
+  mix-blend-mode: color-burn;
+}
+
+.lg-transform__surface-darken {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(247,247,247,0.2);
+  mix-blend-mode: darken;
+}
+
+.lg-transform__border {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.6), inset 0 -1px 1px rgba(0,0,0,0.04);
+  pointer-events: none;
+}
 
 .lg-transform__flash {
   position: absolute;
@@ -68,6 +108,12 @@
   pointer-events: auto;
 }
 
+.lg-transform__content-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
 .lg-transform__content-header {
   display: flex;
   justify-content: flex-end;
@@ -94,8 +140,58 @@
   color: var(--color-content-primary);
 }
 
+/* ===== Accent (primary) variant — green surface ===== */
+
+.lg-transform__body.ios-glass-btn--accent {
+  color: var(--color-interactive-control);
+}
+
+.lg-transform__body.ios-glass-btn--accent .lg-transform__surface {
+  background: rgba(146, 222, 95, 0.65);
+  transition: background 0.25s 0.3s ease-out;
+}
+
+.lg-transform__body.ios-glass-btn--accent .lg-transform__icon {
+  color: var(--color-interactive-control);
+}
+
+.lg-transform__body.ios-glass-btn--accent .lg-transform__flash {
+  background: rgba(255,255,255,0.4) !important;
+}
+
+/* ===== Dark mode ===== */
+
 html.np-theme-personal--dark .lg-transform__body,
 html.np-theme-dark .lg-transform__body,
 html.np-theme-business--dark .lg-transform__body {
   box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+}
+
+html.np-theme-personal--dark .lg-transform__surface,
+html.np-theme-dark .lg-transform__surface,
+html.np-theme-business--dark .lg-transform__surface {
+  background: rgba(42,44,41,0.55);
+}
+
+html.np-theme-personal--dark .lg-transform__surface-burn,
+html.np-theme-dark .lg-transform__surface-burn,
+html.np-theme-business--dark .lg-transform__surface-burn {
+  background: rgba(40,40,40,0.4);
+}
+
+html.np-theme-personal--dark .lg-transform__surface-darken,
+html.np-theme-dark .lg-transform__surface-darken,
+html.np-theme-business--dark .lg-transform__surface-darken {
+  background: rgba(20,20,20,0.4);
+}
+
+html.np-theme-personal--dark .lg-transform__border,
+html.np-theme-dark .lg-transform__border,
+html.np-theme-business--dark .lg-transform__border {
+  border-color: rgba(255,255,255,0.10);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.06), inset 0 -1px 1px rgba(0,0,0,0.1);
+}
+
+html[class*="dark"] .lg-transform__flash {
+  filter: brightness(0.4);
 }

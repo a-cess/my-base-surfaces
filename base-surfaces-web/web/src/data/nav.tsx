@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import {
   House, CardWise, List, Payments, Calendar,
-  DirectDebits, Reload, RequestReceive, BillSplit,
+  DirectDebits, Reload, RequestReceive, BillSplit, Receipt,
   Bills, Batch, Document, QrCode, Team, Recipients, BarChart,
   Link as LinkIcon,
 } from '@transferwise/icons';
@@ -30,6 +30,7 @@ export const personalNav: NavItem[] = [
       { label: 'Recurring card payments', translationKey: 'nav.recurringCardPayments', icon: <Reload size={16} />, href: '/payments/recurring/cards' },
       { label: 'Payment requests', translationKey: 'nav.paymentRequests', icon: <RequestReceive size={16} />, href: '/payments/requests' },
       { label: 'Bill splits', translationKey: 'nav.billSplits', icon: <BillSplit size={16} />, href: '/payments/bill-splits' },
+      { label: 'Pay invoices', translationKey: 'nav.payInvoices', icon: <Bills size={16} />, href: '/payments/pay-invoices' },
     ],
   },
   { label: 'Recipients', translationKey: 'nav.recipients', icon: <Recipients size={24} />, href: '/recipients' },
@@ -39,7 +40,15 @@ export const personalNav: NavItem[] = [
 export const businessNav: NavItem[] = [
   { label: 'Home', translationKey: 'nav.home', icon: <House size={24} />, href: '/home' },
   { label: 'Cards', translationKey: 'nav.cards', icon: <CardWise size={24} />, href: '/cards' },
-  { label: 'Transactions', translationKey: 'nav.transactions', icon: <List size={24} />, href: '/all-transactions' },
+  {
+    label: 'Transactions',
+    translationKey: 'nav.transactions',
+    icon: <List size={24} />,
+    href: '/all-transactions',
+    children: [
+      { label: 'Expenses', translationKey: 'nav.expenses' as any, icon: <Receipt size={16} />, href: '/expenses' },
+    ],
+  },
   {
     label: 'Payments',
     translationKey: 'nav.payments',
@@ -51,7 +60,8 @@ export const businessNav: NavItem[] = [
       { label: 'Recurring card payments', translationKey: 'nav.recurringCardPayments', icon: <Reload size={16} />, href: '/payments/recurring/cards' },
       { label: 'Bills', translationKey: 'nav.bills', icon: <Bills size={16} />, href: '/bills' },
       { label: 'Batch', translationKey: 'nav.batch', icon: <Batch size={16} />, href: '/batch' },
-      { label: 'Invoices', translationKey: 'nav.invoices', icon: <Document size={16} />, href: '/payments/invoices' },
+      { label: 'Pay invoices', translationKey: 'nav.payInvoices' as any, icon: <Bills size={16} />, href: '/payments/pay-invoices' },
+      { label: 'Create invoices', translationKey: 'nav.invoices', icon: <Document size={16} />, href: '/payments/invoices' },
       { label: 'Payment links', translationKey: 'nav.paymentLinks', icon: <LinkIcon size={16} />, href: '/payments/payment-links' },
       { label: 'QR codes', translationKey: 'nav.quickPay', icon: <QrCode size={16} />, href: '/payments' },
     ],

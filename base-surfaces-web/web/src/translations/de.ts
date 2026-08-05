@@ -14,9 +14,11 @@ const de: Translations = {
   'nav.recurringCardPayments': 'Wiederkehrende Kartenzahlungen',
   'nav.paymentRequests': 'Zahlungsanfragen',
   'nav.billSplits': 'Rechnungen teilen',
+  'nav.payInvoices': 'Rechnungen bezahlen',
+  'nav.expenses': 'Ausgaben',
   'nav.bills': 'Rechnungen',
   'nav.batch': 'Stapel',
-  'nav.invoices': 'Rechnungen',
+  'nav.invoices': 'Rechnungen erstellen',
   'nav.paymentLinks': 'Zahlungslinks',
   'nav.quickPay': 'QR-Codes',
 
@@ -243,7 +245,7 @@ const de: Translations = {
   'payments.billsSub': 'Sieh deine offenen Rechnungen in Echtzeit und bezahle sie mühelos.',
   'payments.batchPayments': 'Stapelzahlungen',
   'payments.batchPaymentsSub': 'Sende mehrere Überweisungen mit einer Zahlungsdatei.',
-  'payments.invoices': 'Rechnungen',
+  'payments.invoices': 'Rechnungen erstellen',
   'payments.invoicesSub': 'Sende Rechnungen, um Zahlungen anzufordern.',
   'payments.paymentLinks': 'Zahlungslinks',
   'payments.paymentLinksSub': 'Fordere Zahlungen von jedem, überall an.',
@@ -281,6 +283,9 @@ const de: Translations = {
   'payments.wisetagSubPersonal': '@connorberry',
   'payments.forwardInvoices': 'Rechnungen per E-Mail weiterleiten',
   'payments.forwardInvoicesSub': 'Spare Zeit, indem du Rechnungen per E-Mail sendest, um Zahlungsentwürfe zu erstellen.',
+  'payments.payInvoices': 'Rechnungen bezahlen',
+  'payments.payInvoicesSub': 'Lade Rechnungen hoch oder sende sie per E-Mail, um sie vor dem Senden zu prüfen.',
+  'payments.payInvoicesSubBusiness': 'Lade Rechnungen hoch, sende sie per E-Mail oder synchronisiere mit Buchhaltungssoftware.',
 
   // Travel Hub
   'travelHub.title': 'Reise-Hub',

@@ -1,5 +1,4 @@
 /* ===== Mobile Nav ===== */
-/* Matches production mobileNav / mobileNavItem pattern */
 
 .mobile-nav__items {
   display: flex;
@@ -103,4 +102,162 @@
   border-radius: inherit;
   transition: opacity 150ms ease-out;
   pointer-events: none;
+}
+
+/* ===== Tab bar hide/show ===== */
+
+.mobile-nav__wrapper--hidden {
+  transform: translateY(calc(100% + 32px));
+}
+
+/* ===== Action Bar (fixed, bottom-center) ===== */
+
+.mobile-nav__fab-fixed {
+  position: fixed;
+  bottom: 96px;
+  right: 20px;
+  z-index: 260;
+  transition: bottom 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+body:has(.wise-bottom-sheet__backdrop--visible) .mobile-nav__fab-fixed {
+  z-index: 0;
+}
+
+.mobile-nav__fab-fixed--bar {
+  bottom: 24px;
+  right: calc(50% - var(--bar-width, 280px) / 2);
+  transition: right 0.3s cubic-bezier(0.3, 1.2, 0.5, 1),
+              bottom 0.25s cubic-bezier(0.75, 0.1, 0.2, 0.95);
+}
+
+.mobile-nav__fab-fixed--static {
+  transition: none !important;
+}
+
+.mobile-nav__fab-fixed--static .lg-transform__body,
+.mobile-nav__fab-fixed--static .lg-transform__body--expanded {
+  transition: none !important;
+}
+
+.mobile-nav__fab-fixed .lg-transform__body {
+  transition: width 0.4s cubic-bezier(0.32, 0.72, 0, 1), height 0.4s cubic-bezier(0.32, 0.72, 0, 1), border-radius 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.12s ease 0.15s, box-shadow 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mobile-nav__fab-fixed .lg-transform__body--expanded {
+  transition: width 0.5s cubic-bezier(0.3, 1.2, 0.5, 1), height 0.55s cubic-bezier(0.3, 1.2, 0.5, 1), border-radius 0.4s cubic-bezier(0.32, 0.72, 0, 1), opacity 0.25s ease, box-shadow 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.mobile-nav__fab-fixed--bar .lg-transform__body--expanded .lg-transform__surface {
+  background: rgba(146, 222, 95, 0.65);
+}
+
+.account-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 40px;
+  padding: 0;
+}
+
+.mobile-nav__fab-fixed--bar .lg-transform__content {
+  padding: 12px 10px;
+}
+
+.mobile-nav__fab-fixed--bar .lg-transform__icon {
+  filter: blur(4px);
+  transition: filter 0.1s ease-out, opacity 0.1s ease-out;
+}
+
+.mobile-nav__fab-fixed--bar .lg-transform__flash {
+  display: none;
+}
+
+.account-action-bar__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 90px;
+  margin: 0 -6px;
+  padding: 6px 2px 7px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 999px;
+  transition: background-color 0.1s ease;
+}
+
+.account-action-bar__item:active {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+.account-action-bar__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-content-primary);
+}
+
+.account-action-bar__icon svg {
+  display: block;
+  border: none;
+  outline: none;
+  box-shadow: none;
+}
+
+.account-action-bar__icon .tw-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+  transform: scale(0.833);
+}
+
+.account-action-bar__label {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: -0.06px;
+  text-align: center;
+  color: var(--color-content-primary);
+}
+
+/* ===== Dark mode: action bar ===== */
+
+html[class*="dark"] .mobile-nav__fab-fixed .lg-transform__body--expanded {
+  box-shadow: 0 12px 40px rgba(0,0,0,0.3), 0 0 0 0.5px rgba(255,255,255,0.12), inset 0 0.5px 0 rgba(255,255,255,0.15);
+}
+
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__body--expanded {
+  background: #9fe870;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+}
+
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__body--expanded .lg-transform__surface {
+  background: transparent;
+}
+
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__body--expanded .lg-transform__surface-burn,
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__body--expanded .lg-transform__surface-darken {
+  display: none;
+}
+
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__body--expanded .lg-transform__border {
+  display: none;
+}
+
+html[class*="dark"] .account-action-bar__icon {
+  color: #163300;
+}
+
+html[class*="dark"] .account-action-bar__label {
+  color: #163300;
+}
+
+html[class*="dark"] .mobile-nav__fab-fixed--bar .lg-transform__flash {
+  filter: none;
 }

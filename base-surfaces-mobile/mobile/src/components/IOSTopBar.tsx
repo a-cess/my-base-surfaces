@@ -218,7 +218,7 @@ export function IOSTopBar({
     if (isCards && !(accountType === 'business' && cardsTab === 'team')) {
       return (
         <GlassPill className="ios-glass-btn--accent">
-          <span className="ios-glass-btn__label">Order a card</span>
+          <span className="ios-glass-btn__label">Get a card</span>
         </GlassPill>
       );
     }
@@ -240,7 +240,7 @@ export function IOSTopBar({
           </GlassPill>
           <GlassPill onClick={onScan}>
             <ScanSparkle size={16} />
-            <span className="ios-glass-btn__label">Scan</span>
+            <span className="ios-glass-btn__label">Upload</span>
           </GlassPill>
         </div>
       );

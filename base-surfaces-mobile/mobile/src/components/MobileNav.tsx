@@ -1,7 +1,12 @@
 import { useRef, useEffect, useCallback, useImperativeHandle, forwardRef, useState, useId } from 'react';
 import { House, CardWise, Recipients, Payments } from '@transferwise/icons';
+import { ListItem } from '@transferwise/components';
+import { motion } from 'framer-motion';
 import { useLanguage } from '../context/Language';
 import { GlassFilter } from './GlassFilter';
+import { LiquidGlassTransform } from './LiquidGlassTransform';
+import { BottomSheet } from './BottomSheet';
+import type { AccountType } from '@shared/data/account-registry';
 import type { TranslationKey } from '../translations/en';
 import './MobileNav.css';
 
@@ -23,6 +28,16 @@ const GLASS_THICKNESS = 15;
 const PADDING = -8;
 const ITEMS_PAD = 12;
 
+export type AccountBarActions = {
+  onAdd?: () => void;
+  onConvert?: () => void;
+  onSend?: () => void;
+  onRequest?: () => void;
+  onPaymentLink?: () => void;
+  requestLabel?: string;
+  accountType?: AccountType;
+};
+
 export type MobileNavHandle = {
   animateTo: (label: string) => void;
 };
@@ -30,10 +45,18 @@ export type MobileNavHandle = {
 export const MobileNav = forwardRef<MobileNavHandle, {
   activeItem: string;
   onSelect: (label: string) => void;
-}>(function MobileNav({ activeItem, onSelect }, ref) {
+  hideBar?: boolean;
+  accountActions?: AccountBarActions | null;
+}>(function MobileNav({ activeItem, onSelect, hideBar, accountActions }, ref) {
   const filterId = useId().replace(/:/g, '-');
   const barRef = useRef<HTMLDivElement>(null);
   const { t } = useLanguage();
+
+  // Animate action bar only on Home→Account (hideBar false→true).
+  // Between account sub-pages (hideBar stays true), no animation.
+  const prevHideBarRef = useRef(!!hideBar);
+  const shouldAnimateBar = !!hideBar && !prevHideBarRef.current;
+  useEffect(() => { prevHideBarRef.current = !!hideBar; });
 
   const [measuredItemWidth, setMeasuredItemWidth] = useState(ITEM_WIDTH);
   const itemsRef = useRef<HTMLDivElement>(null);
@@ -174,79 +197,168 @@ export const MobileNav = forwardRef<MobileNavHandle, {
 
   useImperativeHandle(ref, () => ({ animateTo }), [animateTo]);
 
+  // Action bar sizing
+  const actionCount = accountActions
+    ? [accountActions.onAdd, accountActions.onConvert, accountActions.onSend, accountActions.onRequest].filter(Boolean).length
+    : 4;
+  const barWidth = actionCount * 68;
+
+  // Bottom sheet for request/get paid
+  const [showRequestSheet, setShowRequestSheet] = useState(false);
+  const isBusiness = accountActions?.accountType === 'business';
+
   return (
-    <div className="mobile-nav__wrapper">
-      <div
-        ref={barRef}
-        className="mobile-nav"
+    <>
+      {/* Action Bar — always rendered, visibility controlled by hideBar */}
+      <motion.div
+        className="mobile-nav__fab-fixed mobile-nav__fab-fixed--bar mobile-nav__fab-fixed--static"
+        initial={false}
+        animate={hideBar ? { opacity: 1, scaleY: 1, scaleX: 1 } : { opacity: 0, scaleY: 0.8, scaleX: 0.8 }}
+        transition={shouldAnimateBar ? {
+          opacity: { duration: 0.15, delay: 0.6 },
+          scaleY: { type: 'spring', damping: 7, stiffness: 420, mass: 0.55, delay: 0.6 },
+          scaleX: { type: 'spring', damping: 9, stiffness: 220, mass: 0.65, delay: 0.625 },
+        } : { duration: 0 }}
         style={{
-          height: SLIDER_HEIGHT,
-          transform: `scale(${pointerDown ? 1.03 : 1})`,
-          transition: 'transform 150ms ease-out',
-        }}
-        onMouseDown={handlePointerDown}
-        onTouchStart={handlePointerDown}
+          '--bar-width': `${barWidth}px`,
+          pointerEvents: hideBar ? 'auto' : 'none',
+          visibility: hideBar ? 'visible' : 'hidden',
+        } as React.CSSProperties}
       >
-        {/* Track surface */}
-        <div className="mobile-nav__track">
-          <div className="mobile-nav__track-burn" />
-          <div className="mobile-nav__track-darken" />
-          <div className="mobile-nav__track-border" />
+        <LiquidGlassTransform
+          collapsedSize={64}
+          expandedWidth={`${barWidth}px`}
+          expandedBorderRadius={999}
+          priority="primary"
+          expanded={true}
+          noTransition={true}
+        >
+          <div className="account-action-bar">
+            {accountActions?.onAdd && (
+              <button className="account-action-bar__item" onClick={accountActions.onAdd}>
+                <span className="account-action-bar__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 3h-2v8H3v2h8v8h2v-8h8v-2h-8z"/></svg></span>
+                <span className="account-action-bar__label">Add</span>
+              </button>
+            )}
+            {accountActions?.onConvert && (
+              <button className="account-action-bar__item" onClick={accountActions.onConvert}>
+                <span className="account-action-bar__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.707 6.707 5.414 11h13.172l-4.293-4.293 1.414-1.414 5.993 5.993a1.01 1.01 0 0 1 0 1.428l-5.993 5.993-1.414-1.414L18.586 13H5.414l4.293 4.293-1.414 1.414L2.3 12.714a1.01 1.01 0 0 1 0-1.428l5.993-5.993z"/></svg></span>
+                <span className="account-action-bar__label">Move</span>
+              </button>
+            )}
+            {accountActions?.onSend && (
+              <button className="account-action-bar__item" onClick={accountActions.onSend}>
+                <span className="account-action-bar__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="m13 5.414 6.293 6.293 1.414-1.414L12.714 2.3a1.01 1.01 0 0 0-1.428 0l-7.993 7.993 1.414 1.414L11 5.414V22h2z"/></svg></span>
+                <span className="account-action-bar__label">Send</span>
+              </button>
+            )}
+            {accountActions?.onRequest && (
+              <button className="account-action-bar__item" onClick={() => setShowRequestSheet(true)}>
+                <span className="account-action-bar__icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M11 18.586V2h2v16.586l6.293-6.293 1.414 1.414-7.993 7.993a1.01 1.01 0 0 1-1.428 0l-7.993-7.993 1.414-1.414z"/></svg></span>
+                <span className="account-action-bar__label">{accountActions.requestLabel || 'Request'}</span>
+              </button>
+            )}
+          </div>
+        </LiquidGlassTransform>
+      </motion.div>
+
+      {/* Tab Bar */}
+      <div className={`mobile-nav__wrapper${hideBar ? ' mobile-nav__wrapper--hidden' : ''}`}>
+        <div
+          ref={barRef}
+          className="mobile-nav"
+          style={{
+            height: SLIDER_HEIGHT,
+            transform: `scale(${pointerDown ? 1.03 : 1})`,
+            transition: 'transform 150ms ease-out',
+            display: hideBar ? 'none' : undefined,
+          }}
+          onMouseDown={handlePointerDown}
+          onTouchStart={handlePointerDown}
+        >
+          {/* Track surface */}
+          <div className="mobile-nav__track">
+            <div className="mobile-nav__track-burn" />
+            <div className="mobile-nav__track-darken" />
+            <div className="mobile-nav__track-border" />
+            <div
+              className="mobile-nav__track-flash"
+              style={{
+                background: `radial-gradient(circle at ${pressPos.x}% ${pressPos.y}%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 90%)`,
+                opacity: pointerDown ? 1 : 0,
+              }}
+            />
+          </div>
+
+          {/* Glass filter for thumb */}
+          <GlassFilter
+            id={`glass-nav${filterId}`}
+            width={THUMB_WIDTH}
+            height={THUMB_HEIGHT}
+            radius={thumbRadius}
+            bezelWidth={BEZEL_WIDTH}
+            glassThickness={GLASS_THICKNESS}
+            refractiveIndex={1.5}
+            bezelType="lip"
+            shape="pill"
+            blur={0.2}
+            scaleRatio={scaleRatio}
+            specularOpacity={0.5}
+            specularSaturation={6}
+          />
+
+          {/* Thumb */}
           <div
-            className="mobile-nav__track-flash"
+            className="mobile-nav__thumb"
             style={{
-              background: `radial-gradient(circle at ${pressPos.x}% ${pressPos.y}%, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 90%)`,
-              opacity: pointerDown ? 1 : 0,
+              height: THUMB_HEIGHT,
+              width: THUMB_WIDTH,
+              transform: `translateX(${thumbX}px) translateY(-50%) scaleX(${thumbScaleX}) scaleY(${thumbScaleY})`,
+              borderRadius: thumbRadius,
+              backdropFilter: isActive ? `url(#glass-nav${filterId})` : 'none',
+              backgroundColor: isActive ? 'rgba(255, 255, 255, 0)' : 'var(--color-background-neutral)',
+              boxShadow: isActive
+                ? '0 4px 22px rgba(0,0,0,0.1), inset 2px 7px 24px rgba(0,0,0,0.09), inset -2px -7px 24px rgba(255,255,255,0.09)'
+                : 'none',
             }}
           />
-        </div>
 
-        {/* Glass filter for thumb */}
-        <GlassFilter
-          id={`glass-nav${filterId}`}
-          width={THUMB_WIDTH}
-          height={THUMB_HEIGHT}
-          radius={thumbRadius}
-          bezelWidth={BEZEL_WIDTH}
-          glassThickness={GLASS_THICKNESS}
-          refractiveIndex={1.5}
-          bezelType="lip"
-          shape="pill"
-          blur={0.2}
-          scaleRatio={scaleRatio}
-          specularOpacity={0.5}
-          specularSaturation={6}
-        />
-
-        {/* Thumb */}
-        <div
-          className="mobile-nav__thumb"
-          style={{
-            height: THUMB_HEIGHT,
-            width: THUMB_WIDTH,
-            transform: `translateX(${thumbX}px) translateY(-50%) scaleX(${thumbScaleX}) scaleY(${thumbScaleY})`,
-            borderRadius: thumbRadius,
-            backdropFilter: isActive ? `url(#glass-nav${filterId})` : 'none',
-            backgroundColor: isActive ? 'rgba(255, 255, 255, 0)' : 'var(--color-background-neutral)',
-            boxShadow: isActive
-              ? '0 4px 22px rgba(0,0,0,0.1), inset 2px 7px 24px rgba(0,0,0,0.09), inset -2px -7px 24px rgba(255,255,255,0.09)'
-              : 'none',
-          }}
-        />
-
-        {/* Items */}
-        <div className="mobile-nav__items" ref={itemsRef}>
-          {items.map((item) => (
-            <div
-              key={item.label}
-              className={`mobile-nav-item${activeItem === item.label ? ' mobile-nav-item--active' : ''}`}
-            >
-              <span className="mobile-nav-item__icon">{item.icon}</span>
-              <span className="mobile-nav-item__label">{t(item.translationKey)}</span>
-            </div>
-          ))}
+          {/* Items */}
+          <div className="mobile-nav__items" ref={itemsRef}>
+            {items.map((item) => (
+              <div
+                key={item.label}
+                className={`mobile-nav-item${activeItem === item.label ? ' mobile-nav-item--active' : ''}`}
+              >
+                <span className="mobile-nav-item__icon">{item.icon}</span>
+                <span className="mobile-nav-item__label">{t(item.translationKey)}</span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
-    </div>
+
+      {/* Request/Get paid bottom sheet */}
+      <BottomSheet
+        open={showRequestSheet}
+        onClose={() => setShowRequestSheet(false)}
+        title={isBusiness ? t('common.getPaid') : t('common.request')}
+        className="wise-bottom-sheet--compact-list"
+      >
+        <div style={{ padding: '0 16px' }}>
+          {isBusiness ? (
+            <>
+              <ListItem as="div" title={t('request.sharePaymentLink')} control={<ListItem.Navigation onClick={() => { setShowRequestSheet(false); setTimeout(() => accountActions?.onPaymentLink?.(), 350); }} />} />
+              <ListItem as="div" title={t('request.createInvoice')} control={<ListItem.Navigation onClick={() => setShowRequestSheet(false)} />} />
+            </>
+          ) : (
+            <>
+              <ListItem as="div" title={t('request.requestPayment')} control={<ListItem.Navigation onClick={() => { setShowRequestSheet(false); setTimeout(() => accountActions?.onRequest?.(), 350); }} />} />
+              <ListItem as="div" title={t('request.splitBill')} control={<ListItem.Navigation onClick={() => setShowRequestSheet(false)} />} />
+            </>
+          )}
+        </div>
+      </BottomSheet>
+    </>
   );
 });

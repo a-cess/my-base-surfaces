@@ -1,6 +1,6 @@
-import { useState, useMemo, useEffect, useCallback, useRef } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { UpwardGraph, AutoConvert, Link as LinkIcon, ChevronRight, QuestionMarkCircle, Savings, Suitcase, Documents, DirectDebits, Bank, Bin, Money, People, Heart, Backpack } from '@transferwise/icons';
-import { Button, ListItem } from '@transferwise/components';
+import { ListItem } from '@transferwise/components';
 import { LiquidGlassSegmentedControl } from '../components/LiquidGlassSegmentedControl';
 import type { AccountType } from '@shared/data/account-registry';
 import { AccountPageHeader } from '../components/AccountPageHeader';
@@ -52,22 +52,7 @@ function TransactionsSection({ currency, txList }: { currency: CurrencyData; txL
     : allTx;
   const grouped = groupByDate(filtered);
 
-  const [backToTopVisible, setBackToTopVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setBackToTopVisible(window.scrollY > 400);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  const handleBackToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
 
   return (
     <div className="section-card" ref={sectionRef}>
@@ -99,11 +84,6 @@ function TransactionsSection({ currency, txList }: { currency: CurrencyData; txL
         )}
       </ul>
 
-      <div
-        className={`back-to-top${backToTopVisible ? ' back-to-top--visible' : ''}`}
-      >
-        <Button v2 size="sm" priority="primary" onClick={handleBackToTop}>{t('common.backToTop')}</Button>
-      </div>
     </div>
   );
 }

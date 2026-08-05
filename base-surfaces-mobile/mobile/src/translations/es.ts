@@ -21,6 +21,7 @@ const es: Translations = {
   'common.copy': 'Copiar',
   'common.search': 'Buscar',
   'common.scan': 'Escanear',
+  'common.upload': 'Subir',
   'common.searchResults': 'Resultados de búsqueda',
   'common.seeAll': 'Ver todo',
   'common.learnMore': 'Saber m\u00E1s',

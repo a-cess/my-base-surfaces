@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { useState, useRef } from 'react';
 import { Plus, Money, Savings, Suitcase, Upload, Edit, Documents, Bin, CrossCircle, People, Heart, Backpack } from '@transferwise/icons';
-import { Button, ListItem, AvatarLayout } from '@transferwise/components';
+import { ListItem, AvatarLayout } from '@transferwise/components';
 import { LiquidGlassSegmentedControl } from '../components/LiquidGlassSegmentedControl';
 import { Flag } from '@wise/art';
 import type { AccountType } from '@shared/data/account-registry';
@@ -112,22 +112,7 @@ function TransactionsSection({ activeTransactions }: { activeTransactions: Trans
     : activeTransactions;
   const grouped = groupByDate(filtered);
 
-  const [backToTopVisible, setBackToTopVisible] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setBackToTopVisible(window.scrollY > 400);
-    };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
-
-  const handleBackToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
 
   return (
     <div className="section-card" ref={sectionRef}>
@@ -159,11 +144,6 @@ function TransactionsSection({ activeTransactions }: { activeTransactions: Trans
         )}
       </ul>
 
-      <div
-        className={`back-to-top${backToTopVisible ? ' back-to-top--visible' : ''}`}
-      >
-        <Button v2 size="sm" priority="primary" onClick={handleBackToTop}>{t('common.backToTop')}</Button>
-      </div>
     </div>
   );
 }

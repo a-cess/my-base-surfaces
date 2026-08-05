@@ -12,9 +12,11 @@ const en = {
   'nav.recurringCardPayments': 'Recurring card payments',
   'nav.paymentRequests': 'Payment requests',
   'nav.billSplits': 'Bill splits',
+  'nav.payInvoices': 'Pay invoices',
+  'nav.expenses': 'Expenses',
   'nav.bills': 'Bills',
   'nav.batch': 'Batch',
-  'nav.invoices': 'Invoices',
+  'nav.invoices': 'Create invoices',
   'nav.paymentLinks': 'Payment links',
   'nav.quickPay': 'QR codes',
 
@@ -241,7 +243,7 @@ const en = {
   'payments.billsSub': 'View your unpaid bills in real time and pay them effortlessly.',
   'payments.batchPayments': 'Batch payments',
   'payments.batchPaymentsSub': 'Send multiple transfers with one payment file.',
-  'payments.invoices': 'Invoices',
+  'payments.invoices': 'Create invoices',
   'payments.invoicesSub': 'Send invoices to request payments.',
   'payments.paymentLinks': 'Payment links',
   'payments.paymentLinksSub': 'Request payments from anyone, anywhere.',
@@ -586,6 +588,9 @@ const en = {
   'payments.wisetagSubPersonal': '@connorberry',
   'payments.forwardInvoices': 'Forward invoices to email',
   'payments.forwardInvoicesSub': 'Save time by emailing bills and invoices to create draft payments.',
+  'payments.payInvoices': 'Pay invoices',
+  'payments.payInvoicesSub': 'Upload or email invoices to review before sending.',
+  'payments.payInvoicesSubBusiness': 'Upload or email invoices, or sync with accounting software.',
 
   // Travel Hub
   'travelHub.title': 'Travel hub',

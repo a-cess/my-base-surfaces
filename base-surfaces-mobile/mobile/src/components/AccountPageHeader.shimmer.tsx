@@ -1,7 +1,6 @@
 import { ShimmerCircle, ShimmerBar, ShimmerButton } from './Shimmer';
-import { ShimmerAccountActionButtons } from './AccountActionButtons.shimmer';
 
-/** AccountPageHeader: avatar + breadcrumb + balance + buttons */
+/** AccountPageHeader: avatar + breadcrumb + balance */
 export function ShimmerAccountPageHeader() {
   return (
     <div className="shimmer-account-page-header">
@@ -14,9 +13,7 @@ export function ShimmerAccountPageHeader() {
           <ShimmerBar width={200} height={28} />
           <ShimmerButton width={160} height={32} />
         </div>
-        <ShimmerAccountActionButtons count={4} />
       </div>
     </div>
   );
 }
-

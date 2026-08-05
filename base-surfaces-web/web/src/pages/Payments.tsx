@@ -26,6 +26,7 @@ const personalSpotlightItems: SpotlightItem[] = [
 const businessOutgoingItems: SpotlightItem[] = [
   { titleKey: 'payments.scheduledTransfers', subtitleKey: 'payments.scheduledTransfersSub', icon: <Calendar size={24} /> },
   { titleKey: 'payments.directDebits', subtitleKey: 'payments.directDebitsSub', icon: <DirectDebits size={24} /> },
+  { titleKey: 'payments.payInvoices', subtitleKey: 'payments.payInvoicesSubBusiness', icon: <Upload size={24} /> },
   { titleKey: 'payments.bills', subtitleKey: 'payments.billsSub', icon: <Bills size={24} /> },
   { titleKey: 'payments.recurringCardPayments', subtitleKey: 'payments.recurringCardPaymentsSub', icon: <Reload size={24} /> },
   { titleKey: 'payments.batchPayments', subtitleKey: 'payments.batchPaymentsSub', icon: <Batch size={24} /> },
@@ -234,7 +235,7 @@ export function Payments({ accountType = 'personal', personalAvatarUrl, onSend, 
         </>
       ) : (
         <div className="payments-page__grid">
-          {personalSpotlightItems.slice(0, 2).map((item) => (
+          {personalSpotlightItems.slice(0, 1).map((item) => (
             <ListItem
               key={item.titleKey}
               title={<span className="np-text-body-large" style={{ fontWeight: 600 }}>{t(item.titleKey)}</span>}
@@ -252,20 +253,20 @@ export function Payments({ accountType = 'personal', personalAvatarUrl, onSend, 
             />
           ))}
           <ListItem
-            title={<span className="np-text-body-large" style={{ fontWeight: 600 }}>{t('payments.forwardInvoices' as any)}</span>}
-            subtitle={t('payments.forwardInvoicesSub' as any)}
+            title={<span className="np-text-body-large" style={{ fontWeight: 600 }}>{t('payments.payInvoices' as any)}</span>}
+            subtitle={t('payments.payInvoicesSub' as any)}
             spotlight="inactive"
             media={
               <ListItem.AvatarView
                 size={48}
                 badge={{ icon: <Plus size={16} />, type: 'action' as const }}
               >
-                <Email size={24} />
+                <Upload size={24} />
               </ListItem.AvatarView>
             }
             control={<ListItem.Navigation onClick={() => {}} />}
           />
-          {personalSpotlightItems.slice(2).map((item) => (
+          {personalSpotlightItems.slice(1).map((item) => (
             <ListItem
               key={item.titleKey}
               title={<span className="np-text-body-large" style={{ fontWeight: 600 }}>{t(item.titleKey)}</span>}
