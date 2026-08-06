@@ -5,7 +5,7 @@ import { useLanguage } from '../context/Language';
 import type { TranslationKey } from '../translations/en';
 import {
   LogOut, Notification, QuestionMark, Documents,
-  Shield, Link, Bank, Theme, People, Profile,
+  Shield, Link, Bank, Theme, People, Person,
   InfoCircle, CrossCircle, Building, Briefcase, Limit,
   Tags, Camera, Plus,
 } from '@transferwise/icons';
@@ -33,7 +33,7 @@ const SETTINGS_ITEMS: MenuItem[] = [
   { titleKey: 'account.paymentMethods', icon: Bank, subtitleKey: 'account.paymentMethodsSub' },
   { titleKey: 'account.limits', icon: Limit, subtitleKey: 'account.limitsSub' },
   { titleKey: 'account.languageAndAppearance', icon: Theme, subtitleKey: 'account.languageSub' },
-  { titleKey: 'account.personalDetails', icon: Profile, subtitleKey: 'account.personalDetailsSub' },
+  { titleKey: 'account.personalDetails', icon: Person, subtitleKey: 'account.personalDetailsSub' },
 ];
 
 const BUSINESS_SETTINGS_ITEMS: MenuItem[] = [
@@ -44,7 +44,7 @@ const BUSINESS_SETTINGS_ITEMS: MenuItem[] = [
   { titleKey: 'account.paymentMethods', icon: Bank, subtitleKey: 'account.paymentMethodsSub' },
   { titleKey: 'account.limits', icon: Limit, subtitleKey: 'account.limitsSub' },
   { titleKey: 'account.languageAndAppearance', icon: Theme, subtitleKey: 'account.languageSub' },
-  { titleKey: 'account.personalDetails', icon: Profile, subtitleKey: 'account.personalDetailsSub' },
+  { titleKey: 'account.personalDetails', icon: Person, subtitleKey: 'account.personalDetailsSub' },
   { titleKey: 'account.businessDetails', icon: Building, subtitleKey: 'account.businessDetailsSub' },
 ];
 

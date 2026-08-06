@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { ListItem, SelectInput, Button } from '@transferwise/components';
-import { Lightning, Coins, Bank, ArrowRight } from '@transferwise/icons';
+import { LightningBolt, Coins, Bank, ArrowRight } from '@transferwise/icons';
 import { Flag } from '@wise/art';
 import type { AccountType } from '@shared/data/account-registry';
 import { useLanguage } from '../context/Language';
@@ -102,7 +102,7 @@ export function TravelHub({ accountType = 'personal' }: { accountType?: AccountT
               subtitle={t('travelHub.smartConversionSub')}
               media={
                 <ListItem.AvatarView size={48}>
-                  <Lightning size={24} />
+                  <LightningBolt size={24} />
                 </ListItem.AvatarView>
               }
             />

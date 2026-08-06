@@ -1,5 +1,5 @@
 import { useRef, useEffect, useCallback, useImperativeHandle, forwardRef, useState, useId } from 'react';
-import { House, CardWise, Recipients, Payments } from '@transferwise/icons';
+import { House, CardWise, People, Payments } from '@transferwise/icons';
 import { ListItem } from '@transferwise/components';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../context/Language';
@@ -13,7 +13,7 @@ import './MobileNav.css';
 const items: { label: string; translationKey: TranslationKey; icon: React.ReactNode }[] = [
   { label: 'Home', translationKey: 'nav.home', icon: <House size={24} /> },
   { label: 'Cards', translationKey: 'nav.cards', icon: <CardWise size={24} /> },
-  { label: 'Recipients', translationKey: 'nav.recipients', icon: <Recipients size={24} /> },
+  { label: 'Recipients', translationKey: 'nav.recipients', icon: <People size={24} /> },
   { label: 'Payments', translationKey: 'nav.payments', icon: <Payments size={24} /> },
 ];
 

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import {
   House, CardWise, List, Payments, Calendar,
   DirectDebits, Reload, RequestReceive, BillSplit, Receipt,
-  Bills, Batch, Document, QrCode, Team, Recipients, BarChart,
+  Bills, Batch, Document, QrCode, Team, People, BarChart,
   Link as LinkIcon,
 } from '@transferwise/icons';
 import type { TranslationKey } from '../translations/en';
@@ -33,7 +33,7 @@ export const personalNav: NavItem[] = [
       { label: 'Pay invoices', translationKey: 'nav.payInvoices', icon: <Bills size={16} />, href: '/payments/pay-invoices' },
     ],
   },
-  { label: 'Recipients', translationKey: 'nav.recipients', icon: <Recipients size={24} />, href: '/recipients' },
+  { label: 'Recipients', translationKey: 'nav.recipients', icon: <People size={24} />, href: '/recipients' },
   { label: 'Insights', translationKey: 'nav.insights', icon: <BarChart size={24} />, href: '/account-summary' },
 ];
 
@@ -67,6 +67,6 @@ export const businessNav: NavItem[] = [
     ],
   },
   { label: 'Team', translationKey: 'nav.team', icon: <Team size={24} />, href: '/team' },
-  { label: 'Recipients', translationKey: 'nav.recipients', icon: <Recipients size={24} />, href: '/recipients' },
+  { label: 'Recipients', translationKey: 'nav.recipients', icon: <People size={24} />, href: '/recipients' },
   { label: 'Insights', translationKey: 'nav.insights', icon: <BarChart size={24} />, href: '/account-summary' },
 ];

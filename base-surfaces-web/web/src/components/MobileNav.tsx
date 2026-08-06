@@ -1,4 +1,4 @@
-import { House, CardWise, Recipients, Payments } from '@transferwise/icons';
+import { House, CardWise, People, Payments } from '@transferwise/icons';
 import { useLanguage } from '../context/Language';
 import type { TranslationKey } from '../translations/en';
 import './MobileNav.css';
@@ -6,7 +6,7 @@ import './MobileNav.css';
 const items: { label: string; translationKey: TranslationKey; icon: React.ReactNode; href: string }[] = [
   { label: 'Home', translationKey: 'nav.home', icon: <House size={24} />, href: '/home' },
   { label: 'Cards', translationKey: 'nav.cards', icon: <CardWise size={24} />, href: '/cards' },
-  { label: 'Recipients', translationKey: 'nav.recipients', icon: <Recipients size={24} />, href: '/recipients' },
+  { label: 'Recipients', translationKey: 'nav.recipients', icon: <People size={24} />, href: '/recipients' },
   { label: 'Payments', translationKey: 'nav.payments', icon: <Payments size={24} />, href: '/account/payments' },
 ];
 

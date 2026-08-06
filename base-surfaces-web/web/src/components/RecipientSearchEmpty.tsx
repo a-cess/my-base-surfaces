@@ -1,5 +1,5 @@
 import { ListItem, Header } from '@transferwise/components';
-import { Search, Recipients, Link as LinkIcon } from '@transferwise/icons';
+import { Search, People, Link as LinkIcon } from '@transferwise/icons';
 import { useLanguage } from '../context/Language';
 import './RecipientSearchEmpty.css';
 
@@ -61,7 +61,7 @@ export function RecipientSearchEmpty({ query, onPaymentLink }: Props) {
             }
             media={
               <ListItem.AvatarView size={48}>
-                <Recipients size={24} />
+                <People size={24} />
               </ListItem.AvatarView>
             }
           />
