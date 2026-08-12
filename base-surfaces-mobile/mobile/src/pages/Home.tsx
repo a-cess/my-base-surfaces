@@ -57,6 +57,13 @@ type PromoVariant = {
 
 const allPromotionVariants: PromoVariant[] = [
   {
+    sectionTitleKey: 'promo.referral.section',
+    titleKey: 'promo.referral.title',
+    subtitleKey: 'promo.referral.subtitle',
+    backgroundColor: 'var(--color-wise-purple)',
+    illustrationName: 'multi-currency',
+  },
+  {
     sectionTitleKey: 'promo.youngExplorer.section',
     titleKey: 'promo.youngExplorer.title',
     subtitleKey: 'promo.youngExplorer.subtitle',
@@ -89,7 +96,7 @@ const allPromotionVariants: PromoVariant[] = [
   },
 ];
 
-const businessPromotionVariants = allPromotionVariants.filter((p) => p.sectionTitleKey !== 'promo.youngExplorer.section' && p.sectionTitleKey !== 'promo.fifa.section');
+const businessPromotionVariants = allPromotionVariants.filter((p) => p.sectionTitleKey !== 'promo.youngExplorer.section' && p.sectionTitleKey !== 'promo.fifa.section' && p.sectionTitleKey !== 'promo.referral.section');
 
 type SendAgainRecipient = { name: string; subtitle: string; avatarUrl?: string; hasFastFlag: boolean; badgeFlagCode?: string };
 

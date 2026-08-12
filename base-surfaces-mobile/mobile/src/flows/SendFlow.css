@@ -27,21 +27,23 @@
 }
 
 /* Recipient panel (first child) — always in flow, slides left when amount is pushed */
-.send-flow__panel:first-child {
+.send-flow__panel:nth-child(1) {
   height: 100%;
   transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
               opacity 380ms cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-.send-flow__track--step-amount .send-flow__panel:first-child {
+.send-flow__track--step-amount .send-flow__panel:nth-child(1),
+.send-flow__track--step-fet-warning .send-flow__panel:nth-child(1),
+.send-flow__track--step-fet-selection .send-flow__panel:nth-child(1) {
   transform: translateX(-30%);
   opacity: 0.5;
   pointer-events: none;
   overflow-y: hidden;
 }
 
-/* Amount panel (last child) — absolutely positioned, pushes from right */
-.send-flow__panel:last-child {
+/* Amount panel (2nd child) — absolutely positioned, pushes from right */
+.send-flow__panel:nth-child(2) {
   position: absolute;
   inset: 0;
   transform: translateX(100%);
@@ -52,7 +54,60 @@
   overflow-y: hidden;
 }
 
-.send-flow__track--step-amount .send-flow__panel:last-child {
+.send-flow__track--step-amount .send-flow__panel:nth-child(2) {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+.send-flow__track--step-fet-warning .send-flow__panel:nth-child(2),
+.send-flow__track--step-fet-selection .send-flow__panel:nth-child(2) {
+  transform: translateX(-30%);
+  opacity: 0.5;
+  pointer-events: none;
+  overflow-y: hidden;
+}
+
+/* FET Warning panel (3rd child) — absolutely positioned, pushes from right */
+.send-flow__panel:nth-child(3) {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
+              opacity 200ms ease-out;
+  opacity: 0.85;
+  pointer-events: none;
+  overflow-y: hidden;
+}
+
+.send-flow__track--step-fet-warning .send-flow__panel:nth-child(3) {
+  transform: translateX(0);
+  opacity: 1;
+  pointer-events: auto;
+  overflow-y: auto;
+}
+
+.send-flow__track--step-fet-selection .send-flow__panel:nth-child(3) {
+  transform: translateX(-30%);
+  opacity: 0.5;
+  pointer-events: none;
+  overflow-y: hidden;
+}
+
+/* FET Selection panel (4th child) — absolutely positioned, pushes from right */
+.send-flow__panel:nth-child(4) {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: transform 380ms cubic-bezier(0.32, 0.72, 0, 1),
+              opacity 200ms ease-out;
+  opacity: 0.85;
+  pointer-events: none;
+  overflow-y: hidden;
+}
+
+.send-flow__track--step-fet-selection .send-flow__panel:nth-child(4) {
   transform: translateX(0);
   opacity: 1;
   pointer-events: auto;

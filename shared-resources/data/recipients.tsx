@@ -10,6 +10,7 @@ export type Recipient = {
   hasFastFlag: boolean;
   isMyAccount?: boolean;
   badgeFlagCode?: string;
+  recipientType?: 'bank' | 'promptpay' | 'interac';
 };
 
 // Sorted alphabetically by name
@@ -32,7 +33,9 @@ export const recipients: Recipient[] = [
   { id: 16, name: 'Revolut', subtitle: 'Revolut Ltd ending ·· 6339', avatarType: 'logo', initials: 'R', hasFastFlag: false, isMyAccount: true, badgeFlagCode: 'GBP' },
   { id: 17, name: 'Revolut', subtitle: 'Metropolitan Commercial Bank ending ·· 3738', avatarType: 'logo', initials: 'R', hasFastFlag: false, isMyAccount: true, badgeFlagCode: 'USD' },
   { id: 18, name: 'Sofia Lindqvist', subtitle: '@sofial741', avatarType: 'photo', avatarSlug: 'sofia-lindqvist', hasFastFlag: true },
-  { id: 19, name: 'Sofia Lindqvist', subtitle: 'Interac · sofia.lind@gmail.com', avatarType: 'initials', initials: 'SL', hasFastFlag: false, badgeFlagCode: 'CAD' },
+  { id: 19, name: 'Sofia Lindqvist', subtitle: 'Interac · sofia.lind@gmail.com', avatarType: 'initials', initials: 'SL', hasFastFlag: false, badgeFlagCode: 'CAD', recipientType: 'interac' },
+  { id: 22, name: 'Somchai Suksamran', subtitle: 'PromptPay · 081-234-5678', avatarType: 'initials', initials: 'SS', hasFastFlag: false, badgeFlagCode: 'THB', recipientType: 'promptpay' },
+  { id: 23, name: 'Apinya Wongsawat', subtitle: 'Kasikorn Bank ending ·· 4829', avatarType: 'initials', initials: 'AW', hasFastFlag: false, badgeFlagCode: 'THB', recipientType: 'bank' },
   { id: 20, name: 'Tobias Hartmann', subtitle: 'Wise account', avatarType: 'photo', avatarSlug: 'tobias-hartmann', hasFastFlag: true },
   { id: 21, name: 'Yuki Petersen', subtitle: '@yukip629', avatarType: 'photo', avatarSlug: 'yuki-petersen', hasFastFlag: true },
 ];

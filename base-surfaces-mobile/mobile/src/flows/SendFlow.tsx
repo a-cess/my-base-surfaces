@@ -8,6 +8,8 @@ import { RecentContactCard } from '../components/RecentContactCard';
 import { RecipientSearchEmpty } from '../components/RecipientSearchEmpty';
 import { CurrencySheet } from '../components/CurrencySheet';
 import { WiseLogoIcon } from '../components/WiseLogoIcon';
+import { FETWarningScreen } from '../components/FETWarningScreen';
+import { FETSelectionScreen } from '../components/FETSelectionScreen';
 import { useLanguage } from '../context/Language';
 import { usePrototypeNames } from '../context/PrototypeNames';
 import { useLiveRates } from '../context/LiveRates';
@@ -29,6 +31,7 @@ type RecipientInfo = {
   initials?: string;
   hasFastFlag: boolean;
   badgeFlagCode?: string;
+  recipientType?: 'bank' | 'promptpay' | 'interac';
 };
 
 export type AccountStyle = { color: string; textColor: string; iconName: string };
@@ -58,7 +61,7 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
 
   const isBusiness = accountType === 'business';
 
-  const [step, setStep] = useState<'recipient' | 'amount'>(initialRecipient ? 'amount' : startStep);
+  const [step, setStep] = useState<'recipient' | 'amount' | 'fet-warning' | 'fet-selection'>(initialRecipient ? 'amount' : startStep);
   const [selectedRecipient, setSelectedRecipient] = useState<RecipientInfo | null>(initialRecipient ?? null);
   const [currency, setCurrency] = useState(initialRecipient?.badgeFlagCode ?? defaultCurrency);
   const [sendCurrency, setSendCurrency] = useState(defaultCurrency);
@@ -77,6 +80,66 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
   const loadingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const bodyRef = useRef<HTMLDivElement>(null);
   const hasAmountRef = useRef(false);
+
+  // Mock foreign currency deposits for FET linking
+  const foreignCurrencyDeposits = useMemo(() => [
+    {
+      id: 'dep-1',
+      currency: 'USD',
+      amount: 5000,
+      date: '15 Jul 2026',
+      formattedAmount: '$5,000.00',
+    },
+    {
+      id: 'dep-2',
+      currency: 'USD',
+      amount: 3000,
+      date: '10 Jul 2026',
+      formattedAmount: '$3,000.00',
+    },
+    {
+      id: 'dep-3',
+      currency: 'USD',
+      amount: 8000,
+      date: '5 Jul 2026',
+      formattedAmount: '$8,000.00',
+    },
+    {
+      id: 'dep-4',
+      currency: 'EUR',
+      amount: 3200,
+      date: '8 Jul 2026',
+      formattedAmount: '€3,200.00',
+    },
+    {
+      id: 'dep-5',
+      currency: 'EUR',
+      amount: 5000,
+      date: '25 Jun 2026',
+      formattedAmount: '€5,000.00',
+    },
+    {
+      id: 'dep-6',
+      currency: 'GBP',
+      amount: 2800,
+      date: '2 Jul 2026',
+      formattedAmount: '£2,800.00',
+    },
+    {
+      id: 'dep-7',
+      currency: 'SGD',
+      amount: 6500,
+      date: '28 Jun 2026',
+      formattedAmount: 'S$6,500.00',
+    },
+    {
+      id: 'dep-8',
+      currency: 'JPY',
+      amount: 450000,
+      date: '20 Jun 2026',
+      formattedAmount: '¥450,000',
+    },
+  ], []);
 
 
   // Determine if we are in cross-currency mode
@@ -146,6 +209,7 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
       initials: r.initials,
       hasFastFlag: r.hasFastFlag,
       badgeFlagCode: r.badgeFlagCode,
+      recipientType: r.recipientType,
     };
     setSelectedRecipient(info);
     setSendCurrency(defaultCurrency);
@@ -283,6 +347,60 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
     }
   }, [amount, sendCurrency, recipientCurrency, rates]);
 
+  // Handle continue button from amount step
+  const handleContinue = useCallback(() => {
+    const isTHB = recipientCurrency === 'THB';
+    const isPromptPay = selectedRecipient?.recipientType === 'promptpay';
+    const isBankDetail = selectedRecipient?.recipientType === 'bank';
+
+    if (isTHB && isPromptPay) {
+      // PromptPay + THB -> show FET warning (cannot issue FET)
+      setStep('fet-warning');
+      onStepChange?.('fet-warning');
+      setIsAnimating(true);
+      setTimeout(() => setIsAnimating(false), 600);
+    } else if (isTHB && isBankDetail) {
+      // Bank detail + THB -> show FET selection form
+      setStep('fet-selection');
+      onStepChange?.('fet-selection');
+      setIsAnimating(true);
+      setTimeout(() => setIsAnimating(false), 600);
+    } else {
+      // All other cases -> proceed to review (for now, just close)
+      onClose();
+    }
+  }, [selectedRecipient, recipientCurrency, onStepChange, onClose]);
+
+  // Handle FET warning - proceed anyway
+  const handleFETProceed = useCallback(() => {
+    // In production would go to review screen
+    onClose();
+  }, [onClose]);
+
+  // Handle FET warning - go back to recipient selection to choose bank detail recipient
+  const handleFETChangeToBankDetail = useCallback(() => {
+    setStep('recipient');
+    onStepChange?.('recipient');
+    setSelectedRecipient(null);
+    setAmount(null);
+    setReceiveAmount(null);
+    setButtonState('disabled');
+    hasAmountRef.current = false;
+    setIsAnimating(true);
+    setTimeout(() => setIsAnimating(false), 600);
+  }, [onStepChange]);
+
+  // Handle FET selection - proceed with or without FET
+  const handleFETSelectionProceed = useCallback((requiresFET: boolean, linkedDepositId?: string) => {
+    // In production, this would:
+    // 1. Store the FET requirement (requiresFET)
+    // 2. Store the linked deposit ID if applicable (linkedDepositId)
+    // 3. Navigate to the review transfer screen
+    // For now, just close the flow
+    console.log('FET Selection:', { requiresFET, linkedDepositId });
+    onClose();
+  }, [onClose]);
+
   // Show cue after mount when on amount step
   useEffect(() => {
     if (step === 'amount' && !prefillAmount) {
@@ -304,7 +422,13 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
 
   // Handle back button — slide first, then clean up after animation
   const handleBack = useCallback(() => {
-    if (step === 'amount') {
+    if (step === 'fet-warning' || step === 'fet-selection') {
+      // Go back to amount step from either FET screen
+      setStep('amount');
+      onStepChange?.('amount');
+      setIsAnimating(true);
+      setTimeout(() => setIsAnimating(false), 600);
+    } else if (step === 'amount') {
       if (loadingTimerRef.current) {
         clearTimeout(loadingTimerRef.current);
         loadingTimerRef.current = null;
@@ -330,13 +454,13 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
         setButtonState('disabled');
       }, 600);
     }
-  }, [step]);
+  }, [step, onStepChange, defaultCurrency]);
 
   return (
     <div className={`send-flow${isSearching ? ' send-flow--searching' : ''}`}>
       <FlowHeader
         onClose={onClose}
-        onBack={step === 'amount' ? handleBack : undefined}
+        onBack={step === 'amount' || step === 'fet-warning' || step === 'fet-selection' ? handleBack : undefined}
         forceClose={forceClose}
         trailing={step === 'recipient' ? (
           <>
@@ -371,7 +495,7 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
         ) : undefined}
       />
 
-      <div className={`send-flow__track${step === 'amount' ? ' send-flow__track--step-amount' : ''}${isAnimating ? ' send-flow__track--animating' : ''}`}>
+      <div className={`send-flow__track${step === 'amount' ? ' send-flow__track--step-amount' : ''}${step === 'fet-warning' ? ' send-flow__track--step-fet-warning' : ''}${step === 'fet-selection' ? ' send-flow__track--step-fet-selection' : ''}${isAnimating ? ' send-flow__track--animating' : ''}`}>
         {/* Step 1: Recipient */}
         <div className="send-flow__panel">
         <div className="send-flow__body" ref={step === 'recipient' ? bodyRef : undefined}>
@@ -576,6 +700,7 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
                   loading={buttonState === 'loading'}
                   className={buttonState === 'loading' ? 'send-flow__btn-loading' : undefined}
                   block
+                  onClick={handleContinue}
                 >
                   {t('send.continue')}
                 </Button>
@@ -584,6 +709,29 @@ export function SendFlow({ defaultCurrency, accountLabel, group, accountStyle, o
           )}
 
         </div>
+        </div>
+
+        {/* Step 3: FET Warning */}
+        <div className="send-flow__panel">
+          <div className="send-flow__body">
+            <FETWarningScreen
+              onProceed={handleFETProceed}
+              onChangeToBankDetail={handleFETChangeToBankDetail}
+            />
+          </div>
+        </div>
+
+        {/* Step 4: FET Selection */}
+        <div className="send-flow__panel">
+          <div className="send-flow__body">
+            <FETSelectionScreen
+              onProceed={handleFETSelectionProceed}
+              foreignDeposits={foreignCurrencyDeposits}
+              sourceCurrency={sendCurrency}
+              targetCurrency={recipientCurrency}
+              transferAmount={amount}
+            />
+          </div>
         </div>
       </div>
 

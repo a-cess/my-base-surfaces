@@ -1,0 +1,140 @@
+.fet-selection-screen {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 24px;
+  padding-bottom: calc(24px + env(safe-area-inset-bottom));
+}
+
+.fet-selection-screen__content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.fet-selection-screen__title {
+  margin: 0;
+  padding-top: 8px;
+}
+
+.fet-selection-screen__description {
+  margin: 0;
+  color: var(--color-content-secondary);
+}
+
+.fet-selection-screen__form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 8px;
+}
+
+.fet-selection-screen__field {
+  width: 100%;
+  cursor: pointer;
+}
+
+.fet-selection-screen__field--deposit {
+  animation: slideIn 300ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.fet-selection-screen__deposit-header {
+  margin: 0 0 8px 0;
+}
+
+.fet-selection-screen__deposit-description {
+  margin: 0 0 12px 0;
+  color: var(--color-content-secondary);
+  line-height: 1.4;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fet-selection-screen__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+/* Deposit option in bottom sheet */
+.fet-deposit-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.fet-deposit-option__info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.fet-deposit-option__date {
+  color: var(--color-content-secondary);
+}
+
+.fet-deposit-option__exchange {
+  color: var(--color-content-tertiary);
+  font-style: italic;
+}
+
+/* Selected deposit in select input */
+.fet-deposit-option-selected {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Make list items in bottom sheet clickable */
+.fet-selection-screen .wds-list-item {
+  cursor: pointer;
+}
+
+/* Divider between matching and non-matching deposits */
+.fet-deposit-divider {
+  padding: 24px 0 12px 0;
+  margin-top: 8px;
+  border-top: 1px solid var(--color-border-neutral);
+}
+
+.fet-deposit-divider__title {
+  margin: 0 0 8px 0;
+  color: var(--color-content-secondary);
+}
+
+.fet-deposit-divider__description {
+  margin: 0;
+  color: var(--color-content-tertiary);
+  line-height: 1.4;
+}
+
+/* Disabled/greyed out deposit items */
+.fet-deposit-item--disabled {
+  opacity: 0.4;
+  pointer-events: none;
+  cursor: not-allowed;
+}
+
+.fet-deposit-option--disabled {
+  color: var(--color-content-tertiary);
+}
+
+/* Auto-selected badge */
+.fet-deposit-auto-badge {
+  color: var(--color-content-info);
+  font-weight: 600;
+}
